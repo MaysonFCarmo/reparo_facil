@@ -1,0 +1,347 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fff7ed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+/* App container - mais largo */
+.app-container {
+    width: 100%;
+    max-width: 780px;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 25px 40px -12px rgba(0,0,0,0.2);
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.25s;
+}
+
+@media (min-width: 850px) {
+    body {
+        padding: 24px;
+        background: #f0e7db;
+    }
+    .app-container {
+        max-width: 780px;
+        height: 85vh;
+        min-height: 700px;
+        border-radius: 36px;
+    }
+}
+
+/* Header com navegação superior */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid #ffe0b5;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 25;
+}
+
+.logo-small {
+    font-size: 20px;
+    font-weight: 800;
+    color: #f97316;
+}
+
+.header-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.header-btn {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #f97316;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 40px;
+    transition: all 0.2s;
+}
+
+.header-btn:hover {
+    background: #fff0e0;
+}
+
+.logout-btn {
+    color: #dc2626;
+}
+
+.logout-btn:hover {
+    background: #fee2e2;
+}
+
+/* Telas */
+.screen {
+    flex: 1;
+    padding: 24px 24px 80px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.active-screen {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    background: #ffffff;
+    border-top: 1px solid #ffe0b5;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 20px 20px;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    z-index: 20;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #9a6e3e;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    border-radius: 40px;
+    transition: all 0.2s;
+}
+
+.nav-item i {
+    font-size: 22px;
+}
+
+.nav-item:hover {
+    background: #fff0e0;
+    transform: translateY(-2px);
+}
+
+.nav-item.active {
+    color: #f97316;
+    background: #fff0e0;
+}
+
+/* Botão flutuante de chat */
+.fab {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    background: #f97316;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(249,115,22,0.3);
+    transition: all 0.2s;
+    z-index: 30;
+    border: none;
+}
+
+.fab:hover {
+    transform: scale(1.05) translateY(-2px);
+    background: #ea580c;
+}
+
+@media (min-width: 850px) {
+    .fab {
+        right: calc(50% - 390px + 20px);
+    }
+}
+
+/* Componentes comuns */
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f97316;
+    margin-bottom: 4px;
+}
+
+.card {
+    background: white;
+    border-radius: 28px;
+    padding: 20px;
+    border: 1px solid #ffe0b5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    margin-bottom: 20px;
+    transition: all 0.2s;
+}
+
+.input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 20px;
+    border: 1px solid #ffd6a5;
+    background: white;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249,115,22,0.1);
+}
+
+.btn-primary {
+    background: #f97316;
+    color: white;
+    font-weight: 600;
+    padding: 14px;
+    border-radius: 40px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background: #ea580c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.filter-btn {
+    background: #fff3e8;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #b45f2b;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    background: #ffdec2;
+}
+
+.filter-btn.active {
+    background: #f97316;
+    color: white;
+}
+
+.tutorial-card,
+.professional-card {
+    background: white;
+    border-radius: 24px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid #ffe0b5;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tutorial-card:hover,
+.professional-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    border-color: #f97316;
+}
+
+.difficulty-badge {
+    background: #fff0e0;
+    border-radius: 30px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #c2410c;
+}
+
+.rating i {
+    color: #fbbf24;
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-size: 14px;
+    z-index: 100;
+    animation: fadeUp 0.3s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        bottom: 0;
+    }
+    to {
+        opacity: 1;
+        bottom: 30px;
+    }
+}
+
+.favorite-icon {
+    color: #fbbf24;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.favorite-icon:hover {
+    transform: scale(1.1);
+}
+
+.avatar-large {
+    width: 80px;
+    height: 80px;
+    background: #fff0e0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #f97316;
+    margin: 0 auto 16px;
+}
